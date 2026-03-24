@@ -1,0 +1,287 @@
+{
+  "title": "Advanced Tenses",
+  "subtitle": "Choose the correct form",
+  "level": "B2–C1",
+  "slides": [
+    {
+      "id": 1,
+      "scenario": "By the time she arrived, he ___ for over two hours.",
+      "keyword": "By the time",
+      "correct": 0,
+      "options": ["had been waiting", "was waiting", "has been waiting"],
+      "meaning": "Past perfect continuous — action in progress before a past moment"
+    },
+    {
+      "id": 2,
+      "scenario": "If I had known about the meeting, I ___ you immediately.",
+      "keyword": "had known",
+      "correct": 1,
+      "options": ["would tell", "would have told", "had told"],
+      "meaning": "Third conditional — imaginary past situation, past consequence"
+    },
+    {
+      "id": 3,
+      "scenario": "He ___ have left already — his coat is gone.",
+      "keyword": "coat is gone",
+      "correct": 2,
+      "options": ["should", "would", "must"],
+      "meaning": "Must have — logical deduction about a past event"
+    },
+    {
+      "id": 4,
+      "scenario": "She ___ in Paris for three years before she moved to London.",
+      "keyword": "before",
+      "correct": 0,
+      "options": ["had lived", "was living", "has lived"],
+      "meaning": "Past perfect simple — completed action before another past event"
+    },
+    {
+      "id": 5,
+      "scenario": "If they ___ the map, they wouldn't have got lost.",
+      "keyword": "wouldn't have",
+      "correct": 1,
+      "options": ["checked", "had checked", "would check"],
+      "meaning": "Third conditional — if-clause needs past perfect"
+    },
+    {
+      "id": 6,
+      "scenario": "You ___ have told me — I would have helped you.",
+      "keyword": "would have helped",
+      "correct": 2,
+      "options": ["must", "would", "should"],
+      "meaning": "Should have — criticism or regret about a past action"
+    },
+    {
+      "id": 7,
+      "scenario": "By next June, they ___ the project for a full year.",
+      "keyword": "By next June",
+      "correct": 0,
+      "options": ["will have been running", "will run", "will be running"],
+      "meaning": "Future perfect continuous — duration up to a future point"
+    },
+    {
+      "id": 8,
+      "scenario": "He ___ be exhausted — he's been working since dawn.",
+      "keyword": "since dawn",
+      "correct": 1,
+      "options": ["should", "must", "would"],
+      "meaning": "Must — strong deduction based on evidence"
+    },
+    {
+      "id": 9,
+      "scenario": "If she ___ harder, she would have passed the exam.",
+      "keyword": "would have passed",
+      "correct": 2,
+      "options": ["studied", "would study", "had studied"],
+      "meaning": "Third conditional if-clause requires past perfect"
+    },
+    {
+      "id": 10,
+      "scenario": "They ___ the contract before the client changed his mind.",
+      "keyword": "before",
+      "correct": 0,
+      "options": ["had already signed", "already signed", "have already signed"],
+      "meaning": "Past perfect — action completed before another past action"
+    },
+    {
+      "id": 11,
+      "scenario": "She ___ have forgotten — she never forgets anything.",
+      "keyword": "never forgets",
+      "correct": 1,
+      "options": ["must", "can't", "shouldn't"],
+      "meaning": "Can't have — logical impossibility deduced from evidence"
+    },
+    {
+      "id": 12,
+      "scenario": "By the end of this year, I ___ here for a decade.",
+      "keyword": "By the end",
+      "correct": 2,
+      "options": ["will be working", "am working", "will have been working"],
+      "meaning": "Future perfect continuous — duration up to a future deadline"
+    },
+    {
+      "id": 13,
+      "scenario": "If only I ___ his advice — things would be different now.",
+      "keyword": "If only",
+      "correct": 0,
+      "options": ["had taken", "took", "would take"],
+      "meaning": "If only + past perfect — regret about a past decision"
+    },
+    {
+      "id": 14,
+      "scenario": "He ___ have seen the sign — it was enormous.",
+      "keyword": "enormous",
+      "correct": 1,
+      "options": ["should", "must", "might"],
+      "meaning": "Must have — near-certain deduction from evidence"
+    },
+    {
+      "id": 15,
+      "scenario": "She realised she ___ her passport at home.",
+      "keyword": "realised",
+      "correct": 2,
+      "options": ["left", "has left", "had left"],
+      "meaning": "Past perfect — action completed before the moment of realisation"
+    },
+    {
+      "id": 16,
+      "scenario": "If I were you, I ___ the offer immediately.",
+      "keyword": "If I were",
+      "correct": 0,
+      "options": ["would accept", "would have accepted", "accepted"],
+      "meaning": "Second conditional — hypothetical present advice"
+    },
+    {
+      "id": 17,
+      "scenario": "They ___ for six hours when the engine finally broke down.",
+      "keyword": "finally broke",
+      "correct": 1,
+      "options": ["had driven", "had been driving", "drove"],
+      "meaning": "Past perfect continuous — ongoing action before a past interruption"
+    },
+    {
+      "id": 18,
+      "scenario": "You ___ have left the door unlocked — it's dangerous.",
+      "keyword": "dangerous",
+      "correct": 2,
+      "options": ["can't", "must", "shouldn't"],
+      "meaning": "Shouldn't have — criticism of a past action"
+    },
+    {
+      "id": 19,
+      "scenario": "By the time the ambulance arrived, the patient ___.",
+      "keyword": "By the time",
+      "correct": 0,
+      "options": ["had already recovered", "already recovered", "has already recovered"],
+      "meaning": "Past perfect — completed before another past event"
+    },
+    {
+      "id": 20,
+      "scenario": "If they had invested earlier, they ___ a fortune by now.",
+      "keyword": "by now",
+      "correct": 1,
+      "options": ["would make", "would have made", "made"],
+      "meaning": "Third conditional with present result — past cause, present effect"
+    },
+    {
+      "id": 21,
+      "scenario": "He ___ have taken the wrong train — he always does.",
+      "keyword": "always does",
+      "correct": 2,
+      "options": ["must", "can't", "might"],
+      "meaning": "Must have — deduction reinforced by habitual behaviour"
+    },
+    {
+      "id": 22,
+      "scenario": "She ___ studying all night when I called her at 3 AM.",
+      "keyword": "3 AM",
+      "correct": 0,
+      "options": ["had been", "was", "has been"],
+      "meaning": "Past perfect continuous — activity in progress before the call"
+    },
+    {
+      "id": 23,
+      "scenario": "If it ___ for your help, I would never have finished.",
+      "keyword": "never have finished",
+      "correct": 1,
+      "options": ["was not", "hadn't been", "wouldn't be"],
+      "meaning": "Third conditional — 'if it hadn't been for' is a fixed structure"
+    },
+    {
+      "id": 24,
+      "scenario": "By 2030, scientists ___ a cure for the disease.",
+      "keyword": "By 2030",
+      "correct": 2,
+      "options": ["will find", "are finding", "will have found"],
+      "meaning": "Future perfect — completed action before a future deadline"
+    },
+    {
+      "id": 25,
+      "scenario": "I wish I ___ more time to prepare for the interview.",
+      "keyword": "I wish",
+      "correct": 0,
+      "options": ["had had", "had", "would have"],
+      "meaning": "Wish + past perfect — regret about a past situation"
+    },
+    {
+      "id": 26,
+      "scenario": "She ___ have known about the plan — she was there all along.",
+      "keyword": "all along",
+      "correct": 1,
+      "options": ["should", "must", "would"],
+      "meaning": "Must have — logical certainty based on circumstantial evidence"
+    },
+    {
+      "id": 27,
+      "scenario": "He spoke as though he ___ the answer all along.",
+      "keyword": "as though",
+      "correct": 2,
+      "options": ["knows", "knew", "had known"],
+      "meaning": "As though + past perfect — suggests pretence about prior knowledge"
+    },
+    {
+      "id": 28,
+      "scenario": "If you ___ me, I would have come to help.",
+      "keyword": "would have come",
+      "correct": 0,
+      "options": ["had asked", "asked", "would ask"],
+      "meaning": "Third conditional — past perfect in if-clause"
+    },
+    {
+      "id": 29,
+      "scenario": "They ___ have arrived by now — the flight landed an hour ago.",
+      "keyword": "an hour ago",
+      "correct": 1,
+      "options": ["must", "should", "would"],
+      "meaning": "Should have — expectation based on a schedule or logic"
+    },
+    {
+      "id": 30,
+      "scenario": "The report showed that profits ___ steadily for three years.",
+      "keyword": "showed",
+      "correct": 2,
+      "options": ["have been falling", "are falling", "had been falling"],
+      "meaning": "Past perfect continuous — ongoing trend before a past reporting moment"
+    },
+    {
+      "id": 31,
+      "scenario": "If only he ___ his temper, he would still have his job.",
+      "keyword": "still have",
+      "correct": 0,
+      "options": ["had controlled", "controlled", "would control"],
+      "meaning": "If only + past perfect — past regret with present consequence"
+    },
+    {
+      "id": 32,
+      "scenario": "By the time you read this, I ___ the country.",
+      "keyword": "By the time",
+      "correct": 1,
+      "options": ["will be leaving", "will have left", "leave"],
+      "meaning": "Future perfect — action completed before a future moment"
+    },
+    {
+      "id": 33,
+      "scenario": "She ___ have passed without the extra coaching — the exam was brutal.",
+      "keyword": "exam was brutal",
+      "correct": 2,
+      "options": ["must", "should", "couldn't"],
+      "meaning": "Couldn't have — impossibility deduced from difficulty of the situation"
+    },
+    {
+      "id": 34,
+      "scenario": "He pretended he ___ anything about the missing files.",
+      "keyword": "pretended",
+      "correct": 0,
+      "options": ["hadn't known", "didn't know", "hasn't known"],
+      "meaning": "Past perfect — knowledge preceding and relevant to the past moment"
+    },
+    {
+      "id": 35,
+      "scenario": "If the weather ___ so bad, we would have gone hiking.",
+      "keyword": "would have gone",
+      "correct": 1,
+      "options": ["was", "hadn't been", "wouldn't have been"],
+      "meaning": "Third conditional — past perfect in if-clause for unreal past condition"
+    }
+  ]
+}
