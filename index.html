@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>INTUITY · Tenses</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:        #0c0c0c;
+  --surface:   #161616;
+  --border:    rgba(201,169,97,.13);
+  --border-dim:rgba(255,255,255,.05);
+  --gold:      #C9A961;
+  --gold-soft: rgba(201,169,97,.15);
+  --gold-glow: rgba(201,169,97,.28);
+  --ink:       #f0ede6;
+  --ink-2:     rgba(240,237,230,.65);
+  --ink-3:     rgba(240,237,230,.28);
+  --green:     #6fcf8a;
+  --red:       #e07b7b;
+  --h: 44px;
+  --f: 52px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;position:fixed;
+  background:var(--bg);color:var(--ink);
+  font-family:'Instrument Sans',sans-serif;
+  -webkit-font-smoothing:antialiased}
+
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 10% 90%,rgba(201,169,97,.06) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 10%,rgba(111,207,138,.04) 0%,transparent 60%);
+}
+
+/* ── SHELL ── */
+.shell{position:fixed;inset:0;display:flex;flex-direction:column;z-index:1}
+
+/* ── HEADER ── */
+.hdr{
+  flex-shrink:0;height:var(--h);
+  background:rgba(12,12,12,.97);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:stretch;
+  position:relative;z-index:100;
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+}
+.hdr-back{
+  display:flex;align-items:center;
+  padding:0 14px;border-right:1px solid var(--border);flex-shrink:0;
+}
+.hdr-back a{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink-3);text-decoration:none;transition:color .15s;
+}
+.hdr-back a:hover{color:var(--gold)}
+.hdr-logo{
+  display:flex;align-items:center;gap:8px;
+  padding:0 14px;border-right:1px solid var(--border);flex-shrink:0;
+}
+.logo-word{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:14px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);
+}
+.logo-pipe{width:1px;height:14px;background:var(--border)}
+.logo-tag{
+  font-family:'DM Mono',monospace;font-size:8px;
+  letter-spacing:2px;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;
+}
+.hdr-center{flex:1;display:flex;align-items:center;justify-content:center}
+.hdr-badge{
+  font-family:'DM Mono',monospace;font-size:8px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);padding:2px 7px;border-radius:3px;
+  border:1px solid rgba(201,169,97,.25);background:rgba(201,169,97,.06);
+}
+.hdr-right{
+  display:flex;align-items:center;
+  padding:0 12px;border-left:1px solid var(--border);
+  flex-shrink:0;gap:8px;
+}
+.score-chip{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:1px;color:var(--ink-3);
+  display:flex;align-items:center;gap:4px;
+}
+.score-chip span{color:var(--gold);font-weight:500}
+
+/* ── TRIPLE MODE SELECTOR ── */
+.mode-seg{
+  display:flex;align-items:center;
+  padding:0 10px;border-left:1px solid var(--border);flex-shrink:0;gap:3px;
+}
+.seg-btn{
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 11px;border-radius:5px;
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--ink-3);cursor:pointer;
+  transition:color .16s,background .16s,border-color .16s;
+  white-space:nowrap;
+}
+.seg-btn:hover{color:var(--ink-2);background:rgba(255,255,255,.04)}
+.seg-btn.active{
+  color:var(--gold);
+  background:rgba(201,169,97,.14);
+  border-color:rgba(201,169,97,.35);
+  box-shadow:0 0 10px rgba(201,169,97,.12);
+}
+.seg-div{width:1px;height:16px;background:var(--border-dim);flex-shrink:0}
+
+/* ── PROGRESS BAR ── */
+.prog-bar{flex-shrink:0;height:2px;background:rgba(255,255,255,.04)}
+.prog-fill{
+  height:100%;background:var(--gold);
+  box-shadow:0 0 8px var(--gold-glow);
+  transition:width .4s cubic-bezier(.22,1,.36,1);width:0%;
+}
+
+/* ── STAGE ── */
+.stage{
+  flex:1;min-height:0;overflow:hidden;
+  display:flex;align-items:stretch;justify-content:center;
+  position:relative;z-index:1;
+}
+
+/* ── CARD ── */
+.card{
+  width:100%;max-width:680px;
+  background:var(--surface);
+  border-left:1px solid var(--border);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+}
+@media(min-width:700px){
+  .stage{align-items:center;padding:12px 16px calc(var(--f) + 8px)}
+  .card{
+    height:min(480px,calc(100vh - var(--h) - var(--f) - 32px));
+    border:1px solid var(--border);border-radius:16px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.025) inset,
+               0 28px 70px rgba(0,0,0,.6),0 4px 18px rgba(0,0,0,.35);
+  }
+}
+
+@keyframes cardSlide    {from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes cardSlideBack{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.card.anim-in  {animation:cardSlide     .28s cubic-bezier(.22,1,.36,1) both}
+.card.anim-back{animation:cardSlideBack .28s cubic-bezier(.22,1,.36,1) both}
+
+/* ── LIST PANEL ── */
+.list-panel{
+  position:absolute;inset:0;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:16px 20px 24px;
+  background:var(--surface);
+  display:none;flex-direction:column;
+}
+.list-panel.show{display:flex}
+.list-heading{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;text-align:center;opacity:.7;
+}
+.list-item{
+  display:flex;align-items:baseline;gap:10px;
+  padding:9px 0;border-bottom:1px solid var(--border-dim);
+}
+.list-item:last-child{border-bottom:none}
+.list-num{
+  font-family:'DM Mono',monospace;font-size:8px;
+  letter-spacing:1px;color:var(--ink-3);
+  flex-shrink:0;width:18px;text-align:right;
+}
+.list-proverb{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:clamp(14px,3.8vw,19px);
+  flex:1;line-height:1.2;
+}
+.list-meaning{
+  font-family:'Instrument Sans',sans-serif;font-size:10px;
+  font-style:italic;color:var(--ink-3);
+  flex-shrink:0;text-align:right;max-width:36%;line-height:1.3;
+}
+
+/* ── POSTER ZONE (QUIZ + BUILD) ── */
+.poster-zone{
+  flex:1;min-height:0;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding:12px 20px 10px;
+  position:relative;gap:8px;
+}
+.poster-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;flex-shrink:0;
+}
+.poster-num{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:2px;text-transform:uppercase;color:var(--ink-3);
+}
+.poster-tag{
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);opacity:.7;
+}
+.kw{font-family:'Bebas Neue',sans-serif;font-weight:400;display:inline;}
+.poster-zone::before{
+  content:'';position:absolute;left:0;top:18%;bottom:18%;
+  width:3px;border-radius:0 2px 2px 0;
+  background:var(--accent,var(--gold));
+  box-shadow:0 0 12px var(--accent,var(--gold-glow));
+  transition:background .3s;
+}
+.scenario-text{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,14vw,82px);
+  font-weight:400;line-height:1.05;
+  letter-spacing:.5px;color:var(--ink);display:block;
+}
+@media(max-width:699px){.scenario-text{font-size:clamp(58px,16vw,88px);line-height:1.0}}
+
+/* ── QUIZ OPTIONS ── */
+.options-zone{
+  flex-shrink:0;display:flex;flex-direction:column;
+  border-top:1px solid var(--border-dim);
+}
+.opt-btn{
+  display:flex;align-items:center;gap:14px;
+  padding:13px 24px;
+  background:transparent;border:none;
+  border-bottom:1px solid var(--border-dim);
+  cursor:pointer;transition:background .12s;text-align:left;width:100%;
+}
+.opt-btn:last-child{border-bottom:none}
+.opt-btn:hover:not(.locked){background:rgba(255,255,255,.03)}
+.opt-btn.locked{cursor:default}
+.opt-letter{
+  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;
+  flex-shrink:0;color:var(--ink-3);width:14px;transition:color .12s;
+}
+.opt-text{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(17px,4.8vw,24px);
+  font-weight:600;letter-spacing:.2px;
+  color:var(--ink-2);line-height:1.2;flex:1;transition:color .12s;
+}
+.opt-btn:hover:not(.locked) .opt-letter{color:var(--gold)}
+.opt-btn:hover:not(.locked) .opt-text{color:var(--ink)}
+.opt-btn.correct .opt-letter,.opt-btn.correct .opt-text{color:var(--green)}
+.opt-btn.correct .opt-text{font-weight:600}
+.opt-btn.correct{animation:optCorrect .35s ease both}
+.opt-btn.wrong .opt-letter,.opt-btn.wrong .opt-text{color:var(--red)}
+.opt-btn.wrong .opt-text{text-decoration:line-through;font-weight:600}
+.opt-btn.wrong{animation:optWrong .3s ease both}
+.opt-btn.reveal .opt-letter,.opt-btn.reveal .opt-text{color:var(--green)}
+.opt-btn.reveal .opt-text{font-weight:600}
+
+@keyframes optCorrect{0%{transform:translateX(0)}40%{transform:translateX(4px)}100%{transform:translateX(0)}}
+@keyframes optWrong{0%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}100%{transform:translateX(0)}}
+
+/* ── BUILD CHIPS ── */
+.build-zone{
+  flex-shrink:0;
+  display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;
+  padding:14px 20px;
+  border-top:1px solid var(--border-dim);
+  min-height:60px;
+}
+.word-chip{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(15px,4vw,20px);font-weight:700;
+  padding:7px 14px;border-radius:6px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  color:var(--ink-2);cursor:grab;
+  user-select:none;touch-action:none;
+  transition:background .12s,border-color .12s,transform .12s;
+}
+.word-chip:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.word-chip.dragging{opacity:.35;transform:scale(.95)}
+.word-chip.over{border-color:var(--gold);background:rgba(201,169,97,.12)}
+.word-chip.correct-pos{color:var(--green);border-color:rgba(111,207,138,.4);background:rgba(111,207,138,.08);animation:chipPop .3s ease both}
+.word-chip.wrong-pos{color:var(--red);border-color:rgba(224,123,123,.35);background:rgba(224,123,123,.08);text-decoration:line-through}
+@keyframes chipPop{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+/* ── FEEDBACK ── */
+.feedback{
+  flex-shrink:0;height:0;overflow:hidden;
+  display:flex;align-items:center;gap:8px;padding:0 24px;
+  transition:height .22s cubic-bezier(.22,1,.36,1);
+  font-family:'Instrument Sans',sans-serif;font-size:12px;
+  font-style:italic;color:var(--ink-2);border-top:none;
+}
+.feedback.show{height:36px;border-top:1px solid var(--border-dim)}
+.feedback-icon{font-style:normal;font-size:13px}
+.feedback strong{font-style:normal;font-weight:600;color:var(--ink)}
+
+/* ── FOOTER ── */
+.ftr{
+  flex-shrink:0;height:var(--f);
+  background:rgba(12,12,12,.98);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;padding:0 14px;z-index:100;
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+}
+.nav-btn{
+  width:32px;height:32px;border-radius:6px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;border:1px solid var(--border);
+  font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;
+  color:var(--ink-3);cursor:pointer;transition:all .16s;
+}
+.nav-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px var(--gold-glow)}
+.nav-btn:disabled{opacity:.2;cursor:default}
+.check-btn{
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:13px;letter-spacing:2px;text-transform:uppercase;
+  padding:0 18px;height:32px;border-radius:6px;
+  background:rgba(201,169,97,.14);
+  border:1px solid rgba(201,169,97,.5);
+  color:var(--gold);cursor:pointer;
+  transition:all .16s;
+  box-shadow:0 0 10px rgba(201,169,97,.1);
+}
+.check-btn:hover{background:rgba(201,169,97,.25);border-color:var(--gold);box-shadow:0 0 16px var(--gold-glow)}
+.next-btn{
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:13px;letter-spacing:2px;text-transform:uppercase;
+  padding:0 18px;height:32px;border-radius:6px;
+  background:var(--gold);color:#0c0c0c;
+  border:none;cursor:pointer;
+  transition:all .18s;
+  box-shadow:0 0 14px var(--gold-glow);
+}
+.next-btn:hover{background:#b8943a;box-shadow:0 0 20px var(--gold-glow)}
+.next-btn:active{transform:scale(.96)}
+
+/* ── BUILD ACTION BAR — sits between feedback and chips ── */
+.build-actions{
+  flex-shrink:0;
+  display:none;
+  justify-content:flex-end;
+  padding:8px 16px 0;
+}
+.dots-row{
+  display:flex;gap:4px;align-items:center;flex-wrap:wrap;
+  justify-content:center;max-width:calc(100vw - 140px);
+}
+.dot{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(255,255,255,.1);
+  border:none;cursor:pointer;padding:0;flex-shrink:0;
+  transition:all .2s cubic-bezier(.22,1,.36,1);
+}
+.dot.cur{width:16px;border-radius:3px;background:var(--gold);box-shadow:0 0 7px var(--gold-glow)}
+.dot.done-ok {background:var(--green);opacity:.6}
+.dot.done-err{background:var(--red);opacity:.5}
+.ctr{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:1.5px;color:var(--ink-3);
+  min-width:36px;text-align:center;flex-shrink:0;
+}
+
+/* ── COMPLETE OVERLAY ── */
+.overlay{
+  position:fixed;inset:0;z-index:600;
+  background:rgba(8,8,8,.94);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;opacity:0;pointer-events:none;transition:opacity .4s;
+}
+.overlay.show{opacity:1;pointer-events:all}
+.ov-em{font-size:44px;margin-bottom:2px}
+.ov-title{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:clamp(36px,8vw,64px);letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);
+}
+.ov-score{
+  font-family:'DM Mono',monospace;font-size:clamp(13px,3vw,17px);
+  letter-spacing:2px;color:var(--ink-2);
+}
+.ov-bars{display:flex;gap:3px;margin:8px 0;flex-wrap:wrap;justify-content:center;max-width:320px}
+.ov-bar{width:10px;height:32px;border-radius:3px}
+.ov-sub{
+  font-family:'Instrument Sans',sans-serif;font-size:13px;
+  color:var(--ink-3);text-align:center;max-width:280px;line-height:1.6;
+}
+.ov-btns{display:flex;gap:10px;margin-top:10px}
+.ov-btn{
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:13px;letter-spacing:2px;text-transform:uppercase;
+  padding:10px 26px;border-radius:6px;cursor:pointer;transition:all .16s;
+}
+.ov-btn.primary{background:var(--gold);color:#0c0c0c;border:2px solid var(--gold);box-shadow:0 0 20px var(--gold-glow)}
+.ov-btn.primary:hover{background:#b8943a}
+.ov-btn.ghost{background:transparent;color:var(--ink-2);border:2px solid var(--border)}
+.ov-btn.ghost:hover{border-color:var(--ink-2);color:var(--ink)}
+
+@media(max-width:480px){.logo-pipe,.logo-tag,.hdr-badge{display:none}}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- HEADER -->
+  <header class="hdr">
+    <div class="hdr-back"><a href="../../index.html?openModal=vocabulary">← Back</a></div>
+    <div class="hdr-logo">
+      <span class="logo-word">INTUITY</span>
+      <div class="logo-pipe"></div>
+      <span class="logo-tag">Tenses</span>
+    </div>
+    <div class="hdr-center">
+      <span class="hdr-badge">Advanced Tenses · B2–C1</span>
+    </div>
+    <div class="hdr-right">
+      <div class="score-chip">✓ <span id="scoreCorrect">0</span></div>
+      <div class="score-chip">✗ <span id="scoreWrong">0</span></div>
+    </div>
+    <!-- TRIPLE MODE SELECTOR -->
+    <div class="mode-seg">
+      <button class="seg-btn active" id="segList"  onclick="setMode('list')">LIST</button>
+      <div class="seg-div"></div>
+      <button class="seg-btn"        id="segQuiz"  onclick="setMode('quiz')">QUIZ</button>
+      <div class="seg-div"></div>
+      <button class="seg-btn"        id="segBuild" onclick="setMode('build')">BUILD</button>
+    </div>
+  </header>
+
+  <!-- PROGRESS BAR -->
+  <div class="prog-bar" id="progBar"><div class="prog-fill" id="progFill"></div></div>
+
+  <!-- STAGE -->
+  <main class="stage">
+    <div class="card" id="card">
+
+      <!-- LIST MODE -->
+      <div class="list-panel show" id="listPanel">
+        <div class="list-heading">Advanced Tenses · B2–C1</div>
+        <div id="listBody"></div>
+      </div>
+
+      <!-- QUIZ + BUILD (shared poster) -->
+      <div class="poster-zone" id="posterZone" style="display:none">
+        <div class="poster-meta">
+          <span class="poster-num" id="cardNum">1 / 35</span>
+          <span class="poster-tag" id="posterTag">Which proverb fits?</span>
+        </div>
+        <div class="scenario-text" id="scenarioText"></div>
+      </div>
+
+      <!-- QUIZ OPTIONS -->
+      <div class="options-zone" id="optionsZone" style="display:none"></div>
+
+      <!-- BUILD ACTION BAR — above the chips -->
+      <div class="build-actions" id="buildActions">
+        <button class="check-btn" id="btnCheck" onclick="checkBuild()" style="display:none">CHECK</button>
+        <button class="next-btn"  id="btnNext"  onclick="quizNext()"   style="display:none">NEXT →</button>
+      </div>
+
+      <!-- BUILD CHIPS -->
+      <div class="build-zone" id="buildZone" style="display:none"></div>
+
+      <!-- FEEDBACK (quiz + build) -->
+      <div class="feedback" id="feedback" style="display:none">
+        <span class="feedback-icon" id="fbIcon"></span>
+        <span id="fbText"></span>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ftr">
+    <button class="nav-btn" id="btnP"    onclick="prev()" disabled style="display:none">‹</button>
+    <div class="dots-row"   id="dotsRow"                           style="display:none"></div>
+    <span class="ctr"       id="ctr"                               style="display:none">1 / 35</span>
+    <button class="nav-btn" id="btnN"    onclick="next()"          style="display:none">›</button>
+  </footer>
+</div>
+
+<!-- COMPLETE OVERLAY -->
+<div class="overlay" id="overlay">
+  <div class="ov-em" id="ovEm">🎉</div>
+  <div class="ov-title">Complete!</div>
+  <div class="ov-score" id="ovScore"></div>
+  <div class="ov-bars"  id="ovBars"></div>
+  <div class="ov-sub"   id="ovSub"></div>
+  <div class="ov-btns">
+    <button class="ov-btn primary" onclick="restart()">↺ Try Again</button>
+    <button class="ov-btn ghost"   onclick="closeOverlay()">Review</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   PALETTE
+═══════════════════════════════════════════ */
+const PAL = ['#C9A961','#6ab0d8','#a8d86a','#e07b7b','#b07dd4','#6fcf8a','#d4936a','#7ec8c8'];
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let slides=[], TOTAL=0;
+let order=[], results={}, shuffledOpts={}, correctTexts={};
+let buildWords={}, buildChecked={};
+let cur=0, animDir='in';
+let appMode='list'; // 'list' | 'quiz' | 'build'
+
+/* ── drag state ── */
+let bDragIdx=null, bDragSlide=null;
+let bTouchEl=null, bTouchIdx=null, bTouchSlide=null;
+
+/* ═══════════════════════════════════════════
+   LOAD
+═══════════════════════════════════════════ */
+async function loadData(){
+  document.getElementById('card').style.opacity='.4';
+  try{
+    const res  = await fetch('./data/tenses-quiz.json');
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const data = await res.json();
+    slides = data.slides;
+    TOTAL  = slides.length;
+    document.getElementById('card').style.opacity='';
+    init();
+    renderList(); // list is the default first view
+  }catch(err){
+    document.getElementById('card').style.opacity='';
+    document.getElementById('scenarioText').textContent='⚠ Could not load data.';
+    console.error(err);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+function init(){
+  order = Array.from({length:TOTAL},(_,i)=>i);
+  shuffle(order);
+  shuffledOpts={}; correctTexts={}; buildWords={}; buildChecked={};
+  slides.forEach((s,i)=>{
+    correctTexts[i] = s.options[s.correct];
+    const arr=[...s.options]; shuffle(arr);
+    shuffledOpts[i] = arr;
+    const bw=[...correctTexts[i].split(/\s+/)]; shuffle(bw);
+    buildWords[i] = bw;
+  });
+  results={};
+  cur=0;
+}
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+}
+
+/* ═══════════════════════════════════════════
+   MODE SWITCH
+═══════════════════════════════════════════ */
+function setMode(m){
+  appMode=m;
+  // seg buttons
+  ['list','quiz','build'].forEach(id=>{
+    document.getElementById('seg'+id.charAt(0).toUpperCase()+id.slice(1))
+      .classList.toggle('active', id===m);
+  });
+  // panels
+  document.getElementById('listPanel').classList.toggle('show', m==='list');
+  document.getElementById('posterZone').style.display   = m!=='list'?'':'none';
+  document.getElementById('optionsZone').style.display  = m==='quiz'?'':'none';
+  document.getElementById('buildZone').style.display    = m==='build'?'':'none';
+  document.getElementById('buildActions').style.display = m==='build'?'flex':'none';
+  document.getElementById('feedback').style.display     = m!=='list'?'':'none';
+  // progress bar
+  document.getElementById('progBar').style.display      = m!=='list'?'':'none';
+  // footer
+  const showNav = m!=='list';
+  document.getElementById('btnP').style.display    = showNav?'':'none';
+  document.getElementById('btnN').style.display    = showNav?'':'none';
+  document.getElementById('dotsRow').style.display = showNav?'':'none';
+  document.getElementById('ctr').style.display     = showNav?'':'none';
+  document.getElementById('btnCheck').style.display= m==='build'?'':'none';
+  document.getElementById('btnNext').style.display = 'none';
+  // poster tag
+  document.getElementById('posterTag').textContent =
+    m==='quiz' ? 'Which proverb fits?' : 'Order the words';
+  // render
+  if(m==='list')  renderList();
+  else            renderSlide('in');
+}
+
+/* ═══════════════════════════════════════════
+   LIST
+═══════════════════════════════════════════ */
+function renderList(){
+  if(!slides.length) return;
+  document.getElementById('listBody').innerHTML = slides.map((s,i)=>`
+    <div class="list-item">
+      <span class="list-num">${i+1}</span>
+      <span class="list-proverb" style="color:${PAL[i%PAL.length]}">${s.options[s.correct]}</span>
+      <span class="list-meaning">${s.meaning}</span>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════
+   RENDER SLIDE (QUIZ + BUILD)
+═══════════════════════════════════════════ */
+function renderSlide(dir='in'){
+  const s = slides[order[cur]];
+  if(!s) return;
+  const card = document.getElementById('card');
+  card.classList.remove('anim-in','anim-back');
+  void card.offsetWidth;
+  card.classList.add(dir==='back'?'anim-back':'anim-in');
+  // reset footer buttons on new slide
+  document.getElementById('btnNext').style.display='none';
+  if(appMode==='build'){
+    document.getElementById('buildActions').style.display='flex';
+    const already = buildChecked[order[cur]];
+    document.getElementById('btnCheck').style.display = already ? 'none' : '';
+    document.getElementById('btnNext').style.display  = already ? '' : 'none';
+  } else {
+    document.getElementById('buildActions').style.display='none';
+  }
+
+  document.getElementById('cardNum').textContent = (cur+1)+' / '+TOTAL;
+  document.getElementById('ctr').textContent     = (cur+1)+' / '+TOTAL;
+
+  // accent + keyword colour
+  const col   = PAL[order[cur]%PAL.length];
+  const kwCol = PAL[order[cur]%PAL.length];
+  document.getElementById('posterZone').style.setProperty('--accent',col);
+
+  // keyword highlight
+  const raw     = s.scenario;
+  const kw      = s.keyword||'';
+  const escHtml = raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  let scenHtml  = escHtml;
+  if(kw){
+    const ek  = kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const rx  = new RegExp('(?<![\\w])('+ek+')(?![\\w])','i');
+    scenHtml  = escHtml.replace(rx,`<span class="kw" style="color:${kwCol}">$1</span>`);
+    if(scenHtml===escHtml){
+      scenHtml = escHtml.replace(new RegExp('('+ek+')','i'),
+        `<span class="kw" style="color:${kwCol}">$1</span>`);
+    }
+  }
+  document.getElementById('scenarioText').innerHTML = scenHtml;
+
+  if(appMode==='quiz')  renderQuizOpts(s, order[cur]);
+  if(appMode==='build') renderBuildChips(order[cur]);
+
+  renderFeedback(s, order[cur]);
+  updateProgress();
+  updateNav();
+  renderDots();
+}
+
+/* ── QUIZ options ── */
+function renderQuizOpts(s, slideIdx){
+  const zone   = document.getElementById('optionsZone');
+  zone.innerHTML='';
+  const letters=['A','B','C'];
+  const res    = results[slideIdx];
+  const opts   = shuffledOpts[slideIdx];
+  const corr   = correctTexts[slideIdx];
+
+  opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';
+    if(res){
+      btn.classList.add('locked');
+      if(opt===corr) btn.classList.add(res==='correct'?'correct':'reveal');
+      else if(res==='wrong'&&opt===results[slideIdx+'_chosen']) btn.classList.add('wrong');
+    }
+    btn.innerHTML=`<span class="opt-letter">${letters[i]}</span><span class="opt-text">${opt}</span>`;
+    if(!res) btn.onclick=()=>choose(opt,btn,slideIdx);
+    zone.appendChild(btn);
+  });
+}
+
+/* ── BUILD chips ── */
+function renderBuildChips(slideIdx){
+  const zone    = document.getElementById('buildZone');
+  zone.innerHTML='';
+  const words   = buildWords[slideIdx];
+  const correct = correctTexts[slideIdx].split(/\s+/);
+  const checked = buildChecked[slideIdx];
+
+  words.forEach((word,i)=>{
+    const chip=document.createElement('span');
+    chip.className='word-chip';
+    chip.textContent=word;
+    chip.dataset.idx=i;
+    if(checked){
+      chip.classList.add(word===correct[i]?'correct-pos':'wrong-pos');
+    } else {
+      chip.draggable=true;
+      chip.addEventListener('dragstart', bdragStart);
+      chip.addEventListener('dragover',  bdragOver);
+      chip.addEventListener('drop',      bdrop);
+      chip.addEventListener('dragend',   bdragEnd);
+      chip.addEventListener('touchstart',btouchStart,{passive:false});
+      chip.addEventListener('touchmove', btouchMove, {passive:false});
+      chip.addEventListener('touchend',  btouchEnd,  {passive:false});
+    }
+    zone.appendChild(chip);
+  });
+}
+
+/* ── BUILD drag (desktop) ── */
+function bdragStart(e){
+  bDragIdx=parseInt(e.target.dataset.idx);
+  bDragSlide=order[cur];
+  e.target.classList.add('dragging');
+  e.dataTransfer.effectAllowed='move';
+}
+function bdragOver(e){
+  e.preventDefault();
+  e.target.closest('.word-chip')?.classList.add('over');
+}
+function bdrop(e){
+  e.preventDefault();
+  const target=e.target.closest('.word-chip');
+  if(!target||bDragIdx===null) return;
+  target.classList.remove('over');
+  const di=parseInt(target.dataset.idx);
+  if(di===bDragIdx) return;
+  const arr=buildWords[bDragSlide];
+  [arr[bDragIdx],arr[di]]=[arr[di],arr[bDragIdx]];
+  renderBuildChips(bDragSlide);
+}
+function bdragEnd(e){
+  e.target.classList.remove('dragging');
+  document.querySelectorAll('.word-chip.over').forEach(c=>c.classList.remove('over'));
+  bDragIdx=null;
+}
+
+/* ── BUILD touch (mobile) ── */
+function btouchStart(e){
+  e.preventDefault();
+  bTouchEl=e.target.closest('.word-chip');
+  bTouchIdx=parseInt(bTouchEl.dataset.idx);
+  bTouchSlide=order[cur];
+  bTouchEl.classList.add('dragging');
+}
+function btouchMove(e){
+  e.preventDefault();
+  const t=e.touches[0];
+  const el=document.elementFromPoint(t.clientX,t.clientY);
+  const chip=el?.closest('.word-chip');
+  document.querySelectorAll('.word-chip.over').forEach(c=>c.classList.remove('over'));
+  if(chip&&chip!==bTouchEl) chip.classList.add('over');
+}
+function btouchEnd(e){
+  e.preventDefault();
+  const t=e.changedTouches[0];
+  const el=document.elementFromPoint(t.clientX,t.clientY);
+  const chip=el?.closest('.word-chip');
+  if(chip&&chip!==bTouchEl){
+    const di=parseInt(chip.dataset.idx);
+    const arr=buildWords[bTouchSlide];
+    [arr[bTouchIdx],arr[di]]=[arr[di],arr[bTouchIdx]];
+  }
+  document.querySelectorAll('.word-chip.over,.word-chip.dragging')
+    .forEach(c=>c.classList.remove('over','dragging'));
+  renderBuildChips(bTouchSlide);
+  bTouchEl=null; bTouchIdx=null;
+}
+
+/* ── CHECK BUILD ── */
+function checkBuild(){
+  const slideIdx=order[cur];
+  if(buildChecked[slideIdx]) return;
+  buildChecked[slideIdx]=true;
+  renderBuildChips(slideIdx);
+  const s=slides[slideIdx];
+  const corr=correctTexts[slideIdx];
+  const words=buildWords[slideIdx];
+  const correct=corr.split(/\s+/);
+  const allRight=words.every((w,i)=>w===correct[i]);
+  const fb=document.getElementById('feedback');
+  const fbText=document.getElementById('fbText');
+  const fbIcon=document.getElementById('fbIcon');
+  fb.classList.add('show');
+  fbIcon.textContent=allRight?'✓':'✗';
+  fbText.innerHTML=allRight
+    ?`<strong>${corr}</strong> · ${s.meaning}`
+    :`Answer: <strong>${corr}</strong> · ${s.meaning}`;
+  // hide CHECK, show NEXT — student reads feedback then decides to move on
+  document.getElementById('btnCheck').style.display='none';
+  if(!results[slideIdx]){
+    results[slideIdx]=allRight?'correct':'wrong';
+    updateScoreDisplay(); renderDots(); updateProgress();
+    const answered=Object.keys(results).filter(k=>!k.includes('_')).length;
+    if(answered===TOTAL) setTimeout(showComplete,1200);
+    else document.getElementById('btnNext').style.display='';
+  }
+}
+
+/* ── FEEDBACK ── */
+function renderFeedback(s,slideIdx){
+  const fb=document.getElementById('feedback');
+  const fbText=document.getElementById('fbText');
+  const fbIcon=document.getElementById('fbIcon');
+  const res=results[slideIdx];
+  const bChecked=buildChecked[slideIdx];
+  const corr=correctTexts[slideIdx];
+
+  if(appMode==='quiz'&&res){
+    fb.classList.add('show');
+    fbIcon.textContent=res==='correct'?'✓':'✗';
+    fbText.innerHTML=res==='correct'
+      ?`<strong>${corr}</strong> · ${s.meaning}`
+      :`Correct: <strong>${corr}</strong> · ${s.meaning}`;
+  } else if(appMode==='build'&&bChecked){
+    const words=buildWords[slideIdx];
+    const correct=corr.split(/\s+/);
+    const allRight=words.every((w,i)=>w===correct[i]);
+    fb.classList.add('show');
+    fbIcon.textContent=allRight?'✓':'✗';
+    fbText.innerHTML=allRight
+      ?`<strong>${corr}</strong> · ${s.meaning}`
+      :`Answer: <strong>${corr}</strong> · ${s.meaning}`;
+  } else {
+    fb.classList.remove('show');
+    fbText.textContent=''; fbIcon.textContent='';
+  }
+}
+
+/* ═══════════════════════════════════════════
+   QUIZ ANSWER
+═══════════════════════════════════════════ */
+function choose(chosenText,btn,slideIdx){
+  const s=slides[slideIdx];
+  const corr=correctTexts[slideIdx];
+  const isCorrect=chosenText===corr;
+  results[slideIdx]=isCorrect?'correct':'wrong';
+  results[slideIdx+'_chosen']=chosenText;
+  updateScoreDisplay();
+  const allBtns=document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b=>b.classList.add('locked'));
+  if(isCorrect){btn.classList.add('correct');}
+  else{
+    btn.classList.add('wrong');
+    allBtns.forEach(b=>{if(b.querySelector('.opt-text').textContent===corr)b.classList.add('reveal');});
+  }
+  const fb=document.getElementById('feedback');
+  const fbText=document.getElementById('fbText');
+  const fbIcon=document.getElementById('fbIcon');
+  fb.classList.add('show');
+  fbIcon.textContent=isCorrect?'✓':'✗';
+  fbText.innerHTML=isCorrect
+    ?`<strong>${corr}</strong> · ${s.meaning}`
+    :`Correct: <strong>${corr}</strong> · ${s.meaning}`;
+  renderDots();
+  updateProgress();
+  // auto-advance after feedback pause
+  const answered=Object.keys(results).filter(k=>!k.includes('_')).length;
+  if(answered===TOTAL) setTimeout(showComplete,1800);
+  else setTimeout(()=>{ if(cur<TOTAL-1) next(); }, 1800);
+}
+
+function quizNext(){
+  // used by BUILD mode after checking
+  document.getElementById('btnNext').style.display='none';
+  document.getElementById('btnCheck').style.display='none';
+  if(cur<TOTAL-1) next();
+  else showComplete();
+}
+
+/* ═══════════════════════════════════════════
+   NAV + SCORE + DOTS
+═══════════════════════════════════════════ */
+function goTo(i){
+  if(i<0||i>=TOTAL)return;
+  animDir=i>cur?'in':'back';
+  cur=i; renderSlide(animDir);
+}
+function next(){if(cur<TOTAL-1)goTo(cur+1)}
+function prev(){if(cur>0)goTo(cur-1)}
+
+function updateNav(){
+  document.getElementById('btnP').disabled=cur<=0;
+  document.getElementById('btnN').disabled=cur>=TOTAL-1;
+}
+function updateProgress(){
+  const answered=Object.keys(results).filter(k=>!k.includes('_')).length;
+  document.getElementById('progFill').style.width=(answered/TOTAL*100)+'%';
+}
+function updateScoreDisplay(){
+  let ok=0,bad=0;
+  Object.entries(results).forEach(([k,v])=>{
+    if(k.includes('_'))return;
+    if(v==='correct')ok++;else bad++;
+  });
+  document.getElementById('scoreCorrect').textContent=ok;
+  document.getElementById('scoreWrong').textContent=bad;
+}
+function renderDots(){
+  const row=document.getElementById('dotsRow');
+  row.innerHTML='';
+  order.forEach((_,i)=>{
+    const d=document.createElement('button');
+    d.className='dot';
+    const res=results[order[i]];
+    if(i===cur)              d.classList.add('cur');
+    else if(res==='correct') d.classList.add('done-ok');
+    else if(res==='wrong')   d.classList.add('done-err');
+    d.title='Slide '+(i+1);
+    d.onclick=e=>{e.stopPropagation();goTo(i)};
+    row.appendChild(d);
+  });
+}
+
+/* ═══════════════════════════════════════════
+   COMPLETE
+═══════════════════════════════════════════ */
+function showComplete(){
+  let ok=0;
+  Object.entries(results).forEach(([k,v])=>{if(!k.includes('_')&&v==='correct')ok++;});
+  const pct=Math.round(ok/TOTAL*100);
+  document.getElementById('ovEm').textContent=pct===100?'🏆':pct>=80?'🎉':pct>=60?'👍':'📚';
+  document.getElementById('ovScore').textContent=ok+' / '+TOTAL+' correct ('+pct+'%)';
+  document.getElementById('ovSub').textContent=
+    pct===100?'Perfect! You know your tenses!':
+    pct>=80?'Excellent — almost flawless!':
+    pct>=60?'Good effort. Keep practising.':'Review the list and try again!';
+  const bars=document.getElementById('ovBars');
+  bars.innerHTML='';
+  order.forEach((_,i)=>{
+    const b=document.createElement('div');
+    b.className='ov-bar';
+    const res=results[order[i]];
+    b.style.background=res==='correct'?'var(--green)':res==='wrong'?'var(--red)':'rgba(255,255,255,.1)';
+    bars.appendChild(b);
+  });
+  document.getElementById('overlay').classList.add('show');
+}
+function restart(){
+  document.getElementById('overlay').classList.remove('show');
+  init();
+  if(appMode==='list') renderList();
+  else renderSlide('in');
+}
+function closeOverlay(){
+  document.getElementById('overlay').classList.remove('show');
+  cur=0; renderSlide('in');
+}
+
+/* ═══════════════════════════════════════════
+   KEYBOARD + SWIPE
+═══════════════════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(appMode==='list') return;
+  if(e.key==='ArrowRight') next();
+  else if(e.key==='ArrowLeft') prev();
+  else if(e.key===' '){e.preventDefault();if(appMode==='build')checkBuild();}
+  else if(e.key==='1'||e.key==='a') clickOpt(0);
+  else if(e.key==='2'||e.key==='b') clickOpt(1);
+  else if(e.key==='3'||e.key==='c') clickOpt(2);
+  else if(e.key==='Escape') document.getElementById('overlay').classList.remove('show');
+});
+function clickOpt(i){
+  if(appMode!=='quiz') return;
+  const btns=document.querySelectorAll('.opt-btn');
+  if(btns[i]&&!btns[i].classList.contains('locked')) btns[i].click();
+}
+let _tx=0;
+document.addEventListener('touchstart',e=>{_tx=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(appMode==='list'||appMode==='build') return;
+  const dx=e.changedTouches[0].screenX-_tx;
+  if(Math.abs(dx)>55){if(dx<0)next();else prev();}
+});
+
+/* ── START ── */
+loadData();
+</script>
+</body>
+</html>
